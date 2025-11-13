@@ -1,0 +1,949 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* cegah geser horizontal */
+}
+
+h2 {
+  font-family: "Bell MT", "Times New Roman", serif !important;
+  font-weight: bold !important;
+  font-size: 1.5rem !important; /* ubah ukuran sesuai mau kamu */
+  line-height: 1.2 !important;
+}
+
+
+/* Logo + Brand Name Navbar Styling */
+.logo-brand-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #000000;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+.brand-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #1f2937;
+    transition: color 0.3s ease;
+}
+
+.brand-name:hover {
+    color: #374151;
+}
+
+/* Search input default */
+header .search-container {
+    display: flex;
+    align-items: center;
+    margin-left: 1rem;
+}
+
+header #search-input {
+    width: 0;
+    opacity: 0;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #dbd1d1;
+    border-radius: 0.375rem;
+    transition: all 0.3s ease;
+}
+
+header #search-input.active {
+    width: 200px;
+    opacity: 1;
+}
+
+header #search-btn {
+    margin-left: 0.5rem;
+    cursor: pointer;
+    color: #374151;
+}
+
+
+/* Mobile Menu Styling */
+#mobile-menu {
+  display: none; /* hidden default */
+  flex-direction: column;
+  position: absolute;
+  top: 60px; /* muncul tepat di bawah navbar (atur sesuai tinggi navbar kamu) */
+  right: 10px;
+  width: 200px; /* panel kecil, ga nutup full */
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Tampilkan pas aktif */
+#mobile-menu:not(.hidden) {
+  display: flex;
+}
+
+/* Link style */
+#mobile-menu a {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+  border-bottom: 1px solid #8585858a; /* garis halus antar item */
+}
+
+#mobile-menu a:last-child {
+  border-bottom: none; /* biar yang terakhir gak ada garis */
+}
+
+
+#mobile-menu a:hover {
+  background-color: #f9f9f9;
+  padding-left: 20px;
+}
+
+/* Animasi muncul */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== color untuk nama redface ===== */
+.tekslogo {
+  color: #cf0000 /* merah keren */
+}
+
+/* Responsive: untuk HP biar nggak kepotong aneh */
+@media (max-width: 768px) {
+    .hero {
+        aspect-ratio: auto;
+        height: 80vh;
+        background-attachment: scroll;
+    }
+}
+
+/* ===== HERO SECTION (FINAL REVISI) ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;             /* rasio konsisten */
+    overflow: hidden;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('logo/model.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding-top: 80px;
+}
+
+/* ===== Hero Title Custom ===== */
+.hero h1 {
+    line-height: 1.2; /* biar jarak baris rapat */
+}
+
+.hero h1 .color {
+    color: #cf0000; /* merah (red-600) */
+    font-weight: 800; /* lebih tebal */
+}
+
+/* Hero Animations */
+@keyframes fadeInHero {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-title {
+    opacity: 0;
+    animation: fadeInHero 1s ease-out 0.2s forwards;
+}
+
+.hero-subtitle {
+    opacity: 0;
+    animation: fadeInHero 1s ease-out 0.5s forwards;
+}
+
+.hero-cta {
+    opacity: 0;
+    animation: fadeInHero 1s ease-out 0.8s forwards;
+}
+
+
+/* Scroll Animations */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.animate-on-scroll.animate {
+    animation: slideUpFade 0.8s ease-out forwards;
+}
+
+.about-image, .about-text, .contact-form {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.about-image.animate, .about-text.animate, .contact-form.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 0.5px solid #070707;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.product-image {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 100%;
+}
+
+.product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-info h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #1f2937;
+}
+
+.product-info p {
+    color: #6b7280;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.product-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: Arial, sans-serif;
+}
+
+/* harga lama */
+.harga-coret {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.9rem; /* ubah ukuran teks di sini */
+  margin-bottom: 2px;
+  line-height: 1;
+}
+
+/* harga baru */
+.harga {
+  font-weight: 700;
+  color: #dc2626;
+  font-size: 1rem;
+  margin-bottom: 4px; /* jarak normal sebelum tombol beli */
+  line-height: 1.2;
+}
+
+
+.buy-btn {
+    background: #371f1f;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.3s ease;
+    
+}
+
+.buy-btn:hover {
+    background: #371f1f;
+}
+
+.hidden-product { display: none; }
+.hidden-product.show { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+.view-all-btn {
+    border: 2px solid #dc2626;
+    color: #1f2937;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+.view-all-btn:hover {
+     background: #1f2937; color: white; 
+    }
+
+
+/* ===== Gallery Section 6:4 ===== */
+#gallery {
+  text-align: center;
+  padding: 10px 20px;
+}
+
+#gallery {
+  text-align: center;
+  padding: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#gallery h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+/* --- Container slider --- */
+#gallery .gallery-slider {
+  position: relative;
+  width: 100vw;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+/* --- Barisan slide --- */
+#gallery .gallery-slides {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+#gallery .slide {
+  flex: 0 0 100%;
+}
+
+#gallery .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Tombol navigasi --- */
+#gallery .nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  /* background: rgba(0, 0, 0, 0.4); */
+  color: rgb(209, 0, 0);
+  border: none;
+  font-size: 1rem;
+  /* padding: 0.5rem 0rem; */
+  cursor: pointer;
+  /* border-radius: 3px; */
+  transition: background 0.3s ease;
+  z-index: 5;
+}
+
+#gallery .nav-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#gallery .prev { left: 10px; }
+#gallery .next { right: 10px; }
+
+/* --- Titik indikator --- */
+#gallery .gallery-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1px 6px;
+  border-radius: 12px;
+  z-index: 3;
+}
+
+#gallery .gallery-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#gallery .gallery-dots span.active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+/* --- Responsif Desktop --- */
+@media (min-width: 1024px) {
+  #gallery {
+    padding: 80px 0;
+  }
+  #gallery h2 {
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== Album-1 Section 4:6 ===== */
+#album {
+  text-align: center;
+  padding: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#album h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+/* --- Container slider --- */
+#album .album-slider {
+  position: relative;
+  width: 100vw;
+  aspect-ratio: 4 / 6; /* <<< ini portrait 4:6 */
+  overflow: hidden;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Barisan slide --- */
+#album .album-slides {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+#album .slide {
+  flex: 0 0 100%;
+}
+
+#album .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* --- Tombol navigasi --- */
+#album .album-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(209, 0, 0);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 5;
+}
+
+#album .album-nav-btn:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#album .prev { left: 10px; }
+#album .next { right: 10px; }
+
+/* --- Titik indikator --- */
+#album .album-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 12px;
+  z-index: 3;
+}
+
+#album .album-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#album .album-dots span.active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+/* --- Responsif Desktop --- */
+@media (min-width: 1024px) {
+  #album {
+    padding: 80px 0;
+  }
+  #album h2 {
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+  }
+}
+
+
+/* Social Grid Kotak Lega */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* HP: 2 kolom */
+    gap: 1.5rem; /* jarak antar kotak lebih lega */
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+@media(min-width:640px){
+    .social-grid {
+        grid-template-columns: repeat(4, 1fr); /* Desktop: 4 kolom */
+        max-width: 900px;
+        gap: 2rem; /* jarak antar kotak lebih lega di desktop */
+    }
+}
+
+.social-icon {
+    background: white;
+    border-radius: 12px; /* kotak sedikit rounded */
+    width: 100%;
+    padding: 1.5rem; /* lebih lega di dalam kotak */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    aspect-ratio: 1 / 1; /* kotak selalu persegi */
+}
+
+.social-icon i {
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.social-icon span {
+    font-size: 0.9rem;
+    color: #6b7280;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.social-icon:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Media query HP */
+@media(max-width:640px){
+    .social-grid {
+        gap: 1rem;
+        max-width: 340px;
+    }
+    .social-icon {
+        padding: 1.2rem;
+    }
+    .social-icon i {
+        font-size: 1.4rem;
+    }
+    .social-icon span {
+        font-size: 0.8rem;
+    }
+}
+
+
+/* ===== Album-2 Section 4:6 ===== */
+#album-2 {
+  text-align: center;
+  padding: 10px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#album-2 h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+/* --- Container slider --- */
+#album-2 .album-slider {
+  position: relative;
+  width: 100vw;
+  aspect-ratio: 4 / 6; /* <<< ini portrait 4:6 */
+  overflow: hidden;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- Barisan slide --- */
+#album-2 .album-slides {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+#album-2 .slide {
+  flex: 0 0 100%;
+}
+
+#album-2 .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* --- Tombol navigasi --- */
+#album-2 .album-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(209, 0, 0);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 5;
+}
+
+#album-2 .album-nav-btn:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#album-2 .prev { left: 10px; }
+#album-2 .next { right: 10px; }
+
+/* --- Titik indikator --- */
+#album-2 .album-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 12px;
+  z-index: 3;
+}
+
+#album-2 .album-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#album-2 .album-dots span.active {
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+/* --- Responsif Desktop --- */
+@media (min-width: 1024px) {
+  #album-2 {
+    padding: 80px 0;
+  }
+  #album-2 h2 {
+    font-size: 2.4rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== VIDEO GALLERY (16:9) ===== */
+#gallery-video {
+  text-align: center;
+  padding: 80px 0;
+  background: #fafafa;
+}
+
+#gallery-video h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+/* Container video */
+#gallery-video .gallery-slider {
+  position: relative;
+  width: 100vw;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+#gallery-video .gallery-slides {
+  display: flex;
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+#gallery-video .slide {
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#gallery-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navigasi & dots mirip gallery */
+#gallery-video .prev,
+#gallery-video .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b91c1c;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 3;
+}
+
+#gallery-video .prev { left: 10px; }
+#gallery-video .next { right: 10px; }
+
+#gallery-video .gallery-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+#gallery-video .gallery-dots span {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  opacity: 0.5;
+  border-radius: 50%;
+  transition: opacity 0.3s;
+}
+
+#gallery-video .gallery-dots span.active {
+  opacity: 1;
+}
+
+/* ==== PERBAIKI JARAK ANTAR SECTION ==== */
+
+/* Kurangi jarak antara video & about */
+#gallery-video {
+  padding: 40px 0 20px 0;  /* biar nggak nempel tapi juga nggak terlalu jauh */
+  margin-bottom: 0; 
+}
+
+/* Pastikan album-2 gak bikin jarak kosong terlalu tinggi */
+#album-2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Sesuaikan posisi "Tentang Kami" biar lebih deket */
+#about {
+  margin-top: 0px; /* semula default-nya bisa 100px+ tergantung container */
+}
+
+/* Hapus spacing default dari elemen kosong album yang kepotong di HTML */
+.album-content {
+  display: none; /* atau hapus aja elemen <section id="album"> yang kosong */
+}
+
+
+
+/* Mobile Menu */
+#mobile-menu { transition: all 0.3s ease; }
+#mobile-menu.hidden { display:none; }
+
+/* ===== MOBILE HERO & PRODUCTS ===== */
+@media(max-width:640px){
+    body{overflow-x:hidden;}
+    .hero{padding-top:0; height:0; padding-bottom:177.78%; background-size:cover; background-position:center; background-attachment:scroll;}
+    .hero .container{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; width:90%;}
+    .hero h1{font-size:1.5rem;}
+    .hero p{font-size:0.9rem;}
+    .hero a{padding:0.5rem 1rem; font-size:0.8rem;}
+    .logo-img{width:35px; height:35px;}
+    .brand-name{font-size:1.1rem;}
+    .products-grid{grid-template-columns:repeat(2,1fr); gap:0.5rem;}
+    .product-image{padding-bottom:100%;}
+    .product-info{padding:0.3rem;}
+    .product-info h3{font-size:0.65rem;margin-bottom:0.2rem;text-align:center;}
+    .product-info p{font-size:0.55rem;margin-bottom:0.2rem;text-align:center;}
+    .product-price{flex-direction:column;align-items:center;gap:0.2rem;}
+    .product-price .harga-coret{font-size:0.7rem;}
+     .product-price .harga{font-size:0.8rem;}
+    .buy-btn{padding:0.2rem 0.4rem; font-size:0.55rem; width:100%; text-align:center;}
+    .animate-on-scroll{transform:translateY(30px); transition-duration:0.6s;}
+    .about-image, .about-text, .contact-form{transform:translateY(30px); transition-duration:0.6s;}
+    .hero-title, .hero-subtitle, .hero-cta{animation-duration:0.8s;}
+
+    /* Perbaikan search & menu mobile */
+    header .search-container{
+        flex:1;
+        justify-content:flex-end;
+        margin-right:10px;
+    }
+
+    #search-input.active{
+        width:70%;
+        max-width:180px;
+        font-size:0.85rem;
+        padding:0.25rem 0.5rem;
+    }
+
+    #search-btn{
+        margin-left:5px;
+    }
+
+    #menu-toggle{
+        z-index:60;
+    }
+
+    #about img{
+        margin-bottom: -10px;
+    }
+}
+
+
+/* Desktop / Tablet Grid */
+@media(min-width:1024px){.products-grid{grid-template-columns:repeat(4,1fr);}
+.product-price{flex-direction:column;align-items:center;gap:0.3rem;}
+.product-price span{text-align:center;}
+.buy-btn{width:100%;text-align:center; padding:0.5rem 1rem;}
+}
+@media(min-width:1280px){.products-grid{grid-template-columns:repeat(5,1fr);}}
+
+
+
+/* ===== Scroll Animation ===== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+.animate-on-scroll.animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About Section Flex Wrapper */
+#about .flex {
+    display: flex;
+    flex-direction: column; /* default mobile */
+    align-items: center;
+    gap: 2rem; /* jarak antar video & gambar */
+}
+
+/* Video Styling */
+#about video {
+    width: 100%;
+    max-width: 500px; /* desktop tetap proporsional */
+    border-radius: 12px; /* border radius halus */
+    object-fit: cover;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1); /* sedikit shadow biar menonjol */
+}
+
+/* Image Styling */
+#about .animate-on-scroll img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px; /* border radius sama seperti video */
+    object-fit: cover;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Desktop Layout */
+@media(min-width:768px){
+    #about .flex {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    #about video,
+    #about .animate-on-scroll img {
+        flex: 1; /* sama-sama mengambil space */
+    }
+}
